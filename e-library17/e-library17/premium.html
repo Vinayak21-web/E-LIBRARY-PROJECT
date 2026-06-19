@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Membership - E-Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="premium-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body class="premium-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>E-Library</h1>
+                <span class="tagline">Where Stories Come Alive</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="authors.html">Authors</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="top-rated.html">Top Rated</a></li>
+                <li><a href="premium.html" class="premium-link active">Premium ✨</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div id="userSection" class="user-section" style="display: none;">
+                    <span id="userName" class="user-name"></span>
+                    <span id="premiumBadge" class="premium-badge" style="display: none;">✓</span>
+                    <button onclick="logout()" class="btn-secondary">Logout</button>
+                </div>
+                <div id="authSection" class="auth-section">
+                    <button onclick="showLogin()" class="btn-secondary">Sign In</button>
+                    <button onclick="showSignup()" class="btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Premium Hero -->
+    <section class="premium-hero">
+        <div class="premium-overlay"></div>
+        <div class="premium-hero-content">
+            <div class="premium-badge-large">✨</div>
+            <h1 class="premium-hero-title">Unlock Unlimited Reading</h1>
+            <p class="premium-hero-subtitle">Join thousands of readers who've discovered the joy of unlimited access</p>
+            <div class="premium-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Premium Books</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">New Releases Monthly</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Unlimited Access</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Plans -->
+    <section class="subscription-section">
+        <div class="container">
+            <h2 class="section-title premium-title">Choose Your Plan</h2>
+            <p class="section-subtitle">All plans include unlimited access to premium content</p>
+            
+            <div class="plans-grid">
+                <!-- Monthly Plan -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Monthly</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">99</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p class="plan-description">Perfect for casual readers</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Access to all premium books</li>
+                        <li>✓ Ad-free reading experience</li>
+                        <li>✓ Offline downloads</li>
+                        <li>✓ Priority customer support</li>
+                        <li>✓ Cancel anytime</li>
+                    </ul>
+                    <button onclick="selectPlan('monthly', 99)" class="plan-btn">Choose Monthly</button>
+                </div>
+
+                <!-- Quarterly Plan -->
+                <div class="plan-card plan-popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3 class="plan-name">Quarterly</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">249</span>
+                            <span class="period">/3 months</span>
+                        </div>
+                        <p class="plan-description">Save ₹48 compared to monthly</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ All Monthly features</li>
+                        <li>✓ Exclusive early access to new releases</li>
+                        <li>✓ Premium bookmarks & notes</li>
+                        <li>✓ Reading analytics</li>
+                        <li>✓ 16% discount</li>
+                    </ul>
+                    <button onclick="selectPlan('quarterly', 249)" class="plan-btn plan-btn-popular">Choose Quarterly</button>
+                </div>
+
+                <!-- Yearly Plan -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Yearly</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">799</span>
+                            <span class="period">/year</span>
+                        </div>
+                        <p class="plan-description">Save ₹389 - Best value!</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ All Quarterly features</li>
+                        <li>✓ Exclusive author interviews</li>
+                        <li>✓ Book club access</li>
+                        <li>✓ Personalized recommendations</li>
+                        <li>✓ 33% discount</li>
+                    </ul>
+                    <button onclick="selectPlan('yearly', 799)" class="plan-btn">Choose Yearly</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Benefits -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">Why Go Premium?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Unlimited Library</h3>
+                    <p>Access our entire collection of over 10,000 premium books across all genres</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📥</div>
+                    <h3>Offline Reading</h3>
+                    <p>Download books and read them anywhere, anytime without an internet connection</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚫</div>
+                    <h3>Ad-Free Experience</h3>
+                    <p>Enjoy uninterrupted reading with no advertisements or distractions</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✨</div>
+                    <h3>Early Access</h3>
+                    <p>Be the first to read new releases before they're available to free users</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💬</div>
+                    <h3>Premium Support</h3>
+                    <p>Get priority customer support and faster response times</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Personalized</h3>
+                    <p>Receive AI-powered recommendations based on your reading preferences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Members Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The premium membership has transformed my reading habits. Having unlimited access to such a vast library is incredible!"</p>
+                    <div class="testimonial-author">
+                        <strong>Priya Sharma</strong>
+                        <span class="premium-badge">✓</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Best investment I've made this year. The offline reading feature is a lifesaver during my daily commute."</p>
+                    <div class="testimonial-author">
+                        <strong>Rahul Verma</strong>
+                        <span class="premium-badge">✓</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The personalized recommendations have introduced me to so many amazing books I would have never discovered otherwise."</p>
+                    <div class="testimonial-author">
+                        <strong>Ananya Patel</strong>
+                        <span class="premium-badge">✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-modal">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            <h2>Complete Your Purchase</h2>
+            
+            <div class="payment-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Plan:</span>
+                    <span id="selectedPlanName"></span>
+                </div>
+                <div class="summary-row">
+                    <span>Duration:</span>
+                    <span id="selectedDuration"></span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="selectedAmount"></span>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin: 2rem 0; color: var(--text-dark);">
+                Click below to proceed to secure Razorpay payment
+            </p>
+
+            <button onclick="processPayment()" class="btn-primary full-width" style="margin-top: 1rem;">
+                Proceed to Pay <span id="payAmount"></span>
+            </button>
+
+            <p class="payment-note">🔒 Secure payment powered by Razorpay</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E-Library</h3>
+                    <p>Your gateway to unlimited knowledge and entertainment</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="premium.html">Premium</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+    <script type="module" src="premium.js"></script>
+</body>
+</html>

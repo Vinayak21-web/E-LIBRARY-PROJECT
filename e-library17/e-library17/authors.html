@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors - E-Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ── Page Hero ── */
+        .page-hero {
+            background: linear-gradient(135deg, #2C1810 0%, #8B4513 60%, #D2691E 100%);
+            padding: 6rem 2rem 3.5rem;
+            text-align: center;
+            color: #F5F5DC;
+        }
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: 1px;
+        }
+        .page-hero p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            font-family: 'Crimson Text', serif;
+        }
+
+        /* ── Search Bar ── */
+        .author-search-wrap {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .author-search-wrap input {
+            flex: 1;
+            padding: 0.75rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            outline: none;
+            background: rgba(255,255,255,0.15);
+            color: #F5F5DC;
+        }
+        .author-search-wrap input::placeholder { color: rgba(245,245,220,0.6); }
+        .author-search-wrap button {
+            padding: 0.75rem 1.5rem;
+            background: #D4AF37;
+            color: #2C1810;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .author-search-wrap button:hover { background: #C19A6B; color: #F5F5DC; }
+
+        /* ── Layout ── */
+        .authors-section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* ── Alphabet Filter ── */
+        .alphabet-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+        }
+        .alpha-btn {
+            width: 36px; height: 36px;
+            border-radius: 6px;
+            border: 1.5px solid #8B4513;
+            background: transparent;
+            color: #8B4513;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .alpha-btn:hover, .alpha-btn.active {
+            background: #8B4513;
+            color: #F5F5DC;
+        }
+        .alpha-btn.all-btn { width: auto; padding: 0 14px; }
+
+        /* ── Stats Bar ── */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .stats-bar h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: #2C1810;
+        }
+        .count-badge {
+            background: #8B4513;
+            color: #F5F5DC;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: 'Crimson Text', serif;
+        }
+
+        /* ── Authors Grid ── */
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* ── Author Card ── */
+        .author-card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(44,24,16,0.12);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+        }
+        .author-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(139,69,19,0.25);
+        }
+        .author-card-header {
+            background: linear-gradient(135deg, #2C1810, #8B4513);
+            padding: 2rem 1.5rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+        .author-avatar {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 4px solid #D4AF37;
+            object-fit: cover;
+            margin-bottom: 0.75rem;
+            background: #C19A6B;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+        }
+        .author-avatar-img {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 4px solid #D4AF37;
+            object-fit: cover;
+        }
+        .author-initials {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 4px solid #D4AF37;
+            background: linear-gradient(135deg, #C19A6B, #D4AF37);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2C1810;
+            margin: 0 auto 0.75rem;
+        }
+        .author-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #F5F5DC;
+            margin-bottom: 0.25rem;
+        }
+        .author-genre {
+            display: inline-block;
+            background: rgba(212,175,55,0.25);
+            color: #D4AF37;
+            padding: 0.2rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: 'Crimson Text', serif;
+            text-transform: capitalize;
+        }
+        .author-card-body { padding: 1.2rem 1.5rem 1.5rem; }
+        .author-bio {
+            font-family: 'Crimson Text', serif;
+            font-size: 0.95rem;
+            color: #5a4035;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .author-stats {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #8B4513;
+            font-family: 'Crimson Text', serif;
+        }
+        .author-stat { display: flex; align-items: center; gap: 0.3rem; }
+        .author-books-preview {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .mini-book-cover {
+            width: 44px; height: 60px;
+            border-radius: 4px;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(44,24,16,0.2);
+            background: linear-gradient(135deg, #8B4513, #C19A6B);
+        }
+        .view-author-btn {
+            width: 100%;
+            padding: 0.6rem;
+            background: #8B4513;
+            color: #F5F5DC;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Crimson Text', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .view-author-btn:hover { background: #654321; }
+
+        /* ── Author Modal ── */
+        .author-modal {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 5000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        .author-modal-content {
+            background: #FAF6F1;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #2C1810, #8B4513);
+            padding: 2.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1.5rem;
+            background: none; border: none;
+            color: #F5F5DC; font-size: 1.8rem;
+            cursor: pointer; line-height: 1;
+        }
+        .modal-author-initials {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 4px solid #D4AF37;
+            background: linear-gradient(135deg, #C19A6B, #D4AF37);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem; font-weight: 700;
+            color: #2C1810; flex-shrink: 0;
+        }
+        .modal-author-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem; color: #F5F5DC; margin-bottom: 0.4rem;
+        }
+        .modal-author-info p { color: rgba(245,245,220,0.8); font-family: 'Crimson Text', serif; font-size: 1rem; }
+        .modal-body { padding: 2rem; }
+        .modal-bio {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.05rem; color: #3a2a22;
+            line-height: 1.8; margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #D4C5B9;
+        }
+        .modal-books-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; color: #2C1810; margin-bottom: 1.2rem;
+        }
+        .modal-books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        .modal-book-card {
+            background: white; border-radius: 10px;
+            overflow: hidden; box-shadow: 0 2px 8px rgba(44,24,16,0.1);
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .modal-book-card:hover { transform: translateY(-3px); }
+        .modal-book-cover {
+            width: 100%; height: 160px; object-fit: cover;
+            background: linear-gradient(135deg, #8B4513, #C19A6B);
+        }
+        .modal-book-info { padding: 0.6rem; }
+        .modal-book-title { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #2C1810; margin-bottom: 0.2rem; }
+        .modal-book-rating { font-size: 0.78rem; color: #8B4513; }
+
+        /* ── Empty / Loading ── */
+        .empty-state {
+            text-align: center; padding: 4rem 2rem; color: #8B4513;
+            grid-column: 1 / -1;
+        }
+        .empty-state .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+        .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+        .loading-state { text-align: center; padding: 4rem; color: #8B4513; font-family: 'Crimson Text', serif; font-size: 1.2rem; grid-column: 1/-1; }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1><a href="index.html" style="color:inherit;text-decoration:none;font-family:inherit;">E-Library</a></h1>
+            <span class="tagline">Where Stories Come Alive</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="authors.html" class="active">Authors</a></li>
+            <li><a href="favorites.html">Favorites</a></li>
+            <li><a href="top-rated.html">Top Rated</a></li>
+            <li><a href="premium.html" class="premium-link">Premium ✨</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div id="userSection" class="user-section" style="display:none;">
+                <span id="userName" class="user-name"></span>
+                <span id="premiumBadge" class="premium-badge" style="display:none;">✓</span>
+                <button onclick="doLogout()" class="btn-secondary">Logout</button>
+            </div>
+            <div id="authSection" class="auth-section">
+                <button onclick="window.location.href='index.html'" class="btn-secondary">Sign In</button>
+                <button onclick="window.location.href='index.html'" class="btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+    <h1>✍️ Authors</h1>
+    <p>Discover the brilliant minds behind your favourite books</p>
+    <div class="author-search-wrap">
+        <input type="text" id="authorSearch" placeholder="Search authors by name..." oninput="filterAuthors()">
+        <button onclick="filterAuthors()">Search</button>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="authors-section">
+
+    <!-- Alphabet Filter -->
+    <div class="alphabet-filter" id="alphabetFilter">
+        <button class="alpha-btn all-btn active" onclick="filterByLetter('all', this)">All</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <h2 id="sectionTitle">All Authors</h2>
+        <span class="count-badge" id="authorCount">0 authors</span>
+    </div>
+
+    <!-- Grid -->
+    <div class="authors-grid" id="authorsGrid">
+        <div class="loading-state">📚 Loading authors...</div>
+    </div>
+</div>
+
+<!-- Author Detail Modal -->
+<div id="authorModal" class="author-modal" onclick="closeAuthorModal(event)">
+    <div class="author-modal-content">
+        <div class="modal-header">
+            <button class="modal-close" onclick="document.getElementById('authorModal').style.display='none'">×</button>
+            <div class="modal-author-initials" id="modalInitials"></div>
+            <div class="modal-author-info">
+                <h2 id="modalName"></h2>
+                <p id="modalGenre"></p>
+                <p id="modalBookCount"></p>
+            </div>
+        </div>
+        <div class="modal-body">
+            <p class="modal-bio" id="modalBio"></p>
+            <h3 class="modal-books-title">📚 Books by this Author</h3>
+            <div class="modal-books-grid" id="modalBooksGrid"></div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import API from './api.js';
+    window.API = API;
+    
+    let allAuthors = [];
+    let filteredAuthors = [];
+    let currentLetter = 'all';
+    let allBooks = [];
+
+    const authorBios = {
+        'F. Scott Fitzgerald': 'Francis Scott Key Fitzgerald was an American novelist, essayist, and short story writer. He is best known for his novels depicting the flamboyance and excess of the Jazz Age. His most notable work, The Great Gatsby, is considered one of the greatest American novels ever written.',
+        'Yuval Noah Harari': 'Yuval Noah Harari is an Israeli public intellectual, historian and a professor in the Department of History at the Hebrew University of Jerusalem. He is the author of the popular science bestsellers Sapiens, Homo Deus, and 21 Lessons for the 21st Century.',
+        'Stephen Hawking': 'Stephen William Hawking was an English theoretical physicist, cosmologist, and author who was director of research at the Centre for Theoretical Cosmology at the University of Cambridge. His scientific works include a collaboration with Roger Penrose on gravitational singularity theorems and the theoretical prediction that black holes emit radiation.',
+        'Robert C. Martin': 'Robert Cecil Martin, commonly known as "Uncle Bob", is an American software engineer and author. He is a co-author of the Agile Manifesto and leads the Agile Alliance. He has authored numerous best-selling programming books including Clean Code, Clean Architecture, and The Clean Coder.',
+        'Jane Austen': 'Jane Austen was an English novelist known primarily for her six major novels, which interpret, critique and comment upon the British landed gentry at the end of the 18th century. Her most famous work, Pride and Prejudice, remains one of the best-loved novels in the English language.',
+        'Will Durant': 'William James Durant was an American historian, philosopher, and writer. He is best known for the 11-volume work The Story of Civilization, written in collaboration with his wife Ariel Durant and published between 1935 and 1975.',
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await API.init();
+        checkAuthUI();
+        await loadData();
+    });
+
+    function checkAuthUI() {
+        const user = API.getCurrentUser();
+        if (user) {
+            document.getElementById('userSection').style.display = 'flex';
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('userName').textContent = user.name;
+            if (user.isPremium) document.getElementById('premiumBadge').style.display = 'inline-block';
+        }
+    }
+
+    async function loadData() {
+        try {
+            allBooks = await API.getBooks();
+        } catch {
+            allBooks = [];
+        }
+        buildAuthors();
+    }
+
+    function buildAuthors() {
+        const authorMap = {};
+        allBooks.forEach(book => {
+            const name = book.author;
+            if (!authorMap[name]) {
+                authorMap[name] = {
+                    name,
+                    genre: book.category,
+                    books: [],
+                    totalLikes: 0,
+                    totalRating: 0,
+                    bio: authorBios[name] || `${name} is a distinguished author known for contributions to the ${book.category} genre. Their works have inspired readers around the world with compelling storytelling and deep insights.`
+                };
+            }
+            authorMap[name].books.push(book);
+            authorMap[name].totalLikes += (book.likes || 0);
+            authorMap[name].totalRating += (book.rating || 0);
+        });
+
+        allAuthors = Object.values(authorMap).map(a => ({
+            ...a,
+            avgRating: a.books.length > 0 ? (a.totalRating / a.books.length).toFixed(1) : 'N/A'
+        })).sort((a, b) => a.name.localeCompare(b.name));
+
+        buildAlphabetFilter();
+        filteredAuthors = [...allAuthors];
+        renderAuthors();
+    }
+
+    function buildAlphabetFilter() {
+        const letters = [...new Set(allAuthors.map(a => a.name[0].toUpperCase()))].sort();
+        const container = document.getElementById('alphabetFilter');
+        letters.forEach(letter => {
+            const btn = document.createElement('button');
+            btn.className = 'alpha-btn';
+            btn.textContent = letter;
+            btn.onclick = () => filterByLetter(letter, btn);
+            container.appendChild(btn);
+        });
+    }
+
+    function filterByLetter(letter, btn) {
+        currentLetter = letter;
+        document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    }
+
+    function filterAuthors() {
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById('authorSearch').value.toLowerCase().trim();
+
+        filteredAuthors = allAuthors.filter(a => {
+            const matchesLetter = currentLetter === 'all' || a.name.toUpperCase().startsWith(currentLetter);
+            const matchesQuery = !query || a.name.toLowerCase().includes(query);
+            return matchesLetter && matchesQuery;
+        });
+
+        const label = currentLetter === 'all' ? 'All Authors' : `Authors — ${currentLetter}`;
+        document.getElementById('sectionTitle').textContent = label;
+        renderAuthors();
+    }
+
+    function getInitials(name) {
+        return name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    }
+
+    function renderAuthors() {
+        const grid = document.getElementById('authorsGrid');
+        document.getElementById('authorCount').textContent = `${filteredAuthors.length} author${filteredAuthors.length !== 1 ? 's' : ''}`;
+
+        if (filteredAuthors.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <div class="icon">🔍</div>
+                    <h3>No Authors Found</h3>
+                    <p>Try a different search or letter filter.</p>
+                </div>`;
+            return;
+        }
+
+        grid.innerHTML = filteredAuthors.map((author, i) => `
+            <div class="author-card" onclick="openAuthorModal(${i})">
+                <div class="author-card-header">
+                    <div class="author-initials">${getInitials(author.name)}</div>
+                    <h3 class="author-name">${author.name}</h3>
+                    <span class="author-genre">${author.genre}</span>
+                </div>
+                <div class="author-card-body">
+                    <p class="author-bio">${author.bio}</p>
+                    <div class="author-stats">
+                        <span class="author-stat">📚 ${author.books.length} book${author.books.length !== 1 ? 's' : ''}</span>
+                        <span class="author-stat">❤️ ${author.totalLikes.toLocaleString()} likes</span>
+                        <span class="author-stat">⭐ ${author.avgRating}</span>
+                    </div>
+                    <div class="author-books-preview">
+                        ${author.books.slice(0, 3).map(b => `
+                            <img src="${b.coverImage}" alt="${b.title}" class="mini-book-cover"
+                                 onerror="this.style.background='linear-gradient(135deg,#8B4513,#C19A6B)';this.removeAttribute('src')">
+                        `).join('')}
+                    </div>
+                    <button class="view-author-btn">View All Books →</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.openAuthorModal = function(index) {
+        const author = filteredAuthors[index];
+        if (!author) return;
+
+        document.getElementById('modalInitials').textContent = getInitials(author.name);
+        document.getElementById('modalName').textContent = author.name;
+        document.getElementById('modalGenre').textContent = `Genre: ${author.genre}`;
+        document.getElementById('modalBookCount').textContent = `${author.books.length} book${author.books.length !== 1 ? 's' : ''} • ⭐ ${author.avgRating} avg rating`;
+        document.getElementById('modalBio').textContent = author.bio;
+
+        document.getElementById('modalBooksGrid').innerHTML = author.books.map(b => `
+            <div class="modal-book-card" onclick="viewBook('${b.id}')">
+                <img src="${b.coverImage}" alt="${b.title}" class="modal-book-cover"
+                     onerror="this.style.background='linear-gradient(135deg,#8B4513,#C19A6B)';this.removeAttribute('src')">
+                <div class="modal-book-info">
+                    <p class="modal-book-title">${b.title}</p>
+                    <p class="modal-book-rating">⭐ ${b.rating || 'N/A'} ${b.isPremium ? '✨' : ''}</p>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('authorModal').style.display = 'block';
+    };
+
+    function closeAuthorModal(event) {
+        if (event.target === document.getElementById('authorModal')) {
+            document.getElementById('authorModal').style.display = 'none';
+        }
+    }
+
+    function viewBook(id) {
+        localStorage.setItem('selectedBookId', id);
+        window.location.href = 'book-detail.html';
+    }
+
+    function doLogout() {
+        API.logout();
+        window.location.href = 'index.html';
+    }
+    
+    window.filterByLetter = filterByLetter;
+    window.filterAuthors = filterAuthors;
+    window.closeAuthorModal = closeAuthorModal;
+    window.viewBook = viewBook;
+    window.doLogout = doLogout;
+</script>
+</body>
+</html>

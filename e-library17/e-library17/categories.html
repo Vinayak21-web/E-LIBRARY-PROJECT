@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - E-Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #2C1810 0%, #8B4513 50%, #D2691E 100%);
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            color: #F5F0E8;
+        }
+        .page-hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 0.5rem; }
+        .page-hero p { font-size: 1.1rem; opacity: 0.85; }
+
+        .categories-section { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .category-tabs {
+            display: flex; flex-wrap: wrap; gap: 0.75rem;
+            margin-bottom: 2.5rem; justify-content: center;
+        }
+        .tab-btn {
+            padding: 0.6rem 1.4rem; border-radius: 30px; border: 2px solid #8B4513;
+            background: transparent; color: #8B4513; cursor: pointer;
+            font-family: 'Crimson Text', serif; font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: #8B4513; color: #F5F0E8;
+        }
+
+        .category-header {
+            display: flex; align-items: center; gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .category-header h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #2C1810; }
+        .book-count-badge {
+            background: #8B4513; color: #F5F0E8;
+            padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.85rem;
+        }
+
+        .books-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem; margin-bottom: 3rem;
+        }
+
+        .book-card {
+            background: #FFF8F0; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 2px 12px rgba(44,24,16,0.1); cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .book-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(44,24,16,0.2); }
+        .book-cover { width: 100%; height: 200px; object-fit: cover; }
+        .book-info { padding: 1rem; }
+        .book-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: #2C1810; margin-bottom: 0.3rem; }
+        .book-author { font-size: 0.85rem; color: #8B4513; margin-bottom: 0.5rem; }
+        .book-stats { display: flex; gap: 0.75rem; font-size: 0.8rem; color: #666; margin-bottom: 0.75rem; }
+        .book-actions { display: flex; gap: 0.5rem; }
+        .action-btn {
+            flex: 1; padding: 0.4rem; border: 1px solid #8B4513;
+            background: transparent; color: #8B4513; border-radius: 6px;
+            cursor: pointer; font-size: 0.8rem; transition: all 0.2s;
+        }
+        .action-btn:hover { background: #8B4513; color: #F5F0E8; }
+        .premium-tag {
+            display: inline-block; background: #FFD700; color: #2C1810;
+            padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;
+            font-weight: bold; margin-bottom: 0.5rem;
+        }
+
+        .no-books { text-align: center; padding: 3rem; color: #8B4513; font-family: 'Crimson Text', serif; font-size: 1.2rem; }
+
+        .loading { text-align: center; padding: 3rem; color: #8B4513; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><a href="index.html" style="color:inherit;text-decoration:none;">E-Library</a></h1>
+                <span class="tagline">Where Stories Come Alive</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html" class="active">Categories</a></li>
+                <li><a href="authors.html">Authors</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="top-rated.html">Top Rated</a></li>
+                <li><a href="premium.html" class="premium-link">Premium ✨</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div id="userSection" class="user-section" style="display:none;">
+                    <span id="userName" class="user-name"></span>
+                    <span id="premiumBadge" class="premium-badge" style="display:none;">✓</span>
+                    <button onclick="doLogout()" class="btn-secondary">Logout</button>
+                </div>
+                <div id="authSection" class="auth-section">
+                    <button onclick="window.location.href='index.html'" class="btn-secondary">Sign In</button>
+                    <button onclick="window.location.href='index.html'" class="btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="page-hero">
+        <h1>📚 Browse Categories</h1>
+        <p>Explore our collection organized by genre</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="categories-section">
+        <div class="category-tabs" id="categoryTabs">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">All</button>
+            <button class="tab-btn" onclick="filterCategory('fiction', this)">📖 Fiction</button>
+            <button class="tab-btn" onclick="filterCategory('non-fiction', this)">📰 Non-Fiction</button>
+            <button class="tab-btn" onclick="filterCategory('science', this)">🔬 Science</button>
+            <button class="tab-btn" onclick="filterCategory('technology', this)">💻 Technology</button>
+            <button class="tab-btn" onclick="filterCategory('history', this)">🏛️ History</button>
+            <button class="tab-btn" onclick="filterCategory('romance', this)">💝 Romance</button>
+        </div>
+
+        <div class="category-header">
+            <h2 id="currentCategoryTitle">All Books</h2>
+            <span class="book-count-badge" id="bookCountBadge">0 books</span>
+        </div>
+
+        <div id="booksGrid" class="books-grid">
+            <div class="loading">Loading books...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import API from './api.js';
+        window.API = API;
+        
+        let allBooks = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await API.init();
+            checkAuthUI();
+
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('cat');
+            const searchQuery = params.get('q') || '';
+            
+            if (cat && cat !== 'all') {
+                currentCategory = cat;
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent.toLowerCase().includes(cat.toLowerCase())) btn.classList.add('active');
+                });
+            }
+
+            await loadBooks();
+        });
+
+        function checkAuthUI() {
+            const user = API.getCurrentUser();
+            if (user) {
+                document.getElementById('userSection').style.display = 'flex';
+                document.getElementById('authSection').style.display = 'none';
+                document.getElementById('userName').textContent = user.name;
+                if (user.isPremium) document.getElementById('premiumBadge').style.display = 'inline-block';
+            }
+        }
+
+        async function loadBooks() {
+            try {
+                allBooks = await API.getBooks(currentCategory === 'all' ? null : currentCategory);
+                
+                if (searchQuery) {
+                    const term = searchQuery.toLowerCase();
+                    allBooks = allBooks.filter(book => 
+                        book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        book.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        book.description.toLowerCase().includes(searchQuery.toLowerCase())
+                    );
+                    
+                    document.getElementById('currentCategoryTitle').textContent = `Search: "${searchQuery}"`;
+                    document.getElementById('bookCountBadge').textContent = `${allBooks.length} results`;
+                }
+                
+                renderBooks(allBooks);
+            } catch (err) {
+                document.getElementById('booksGrid').innerHTML = '<div class="no-books">Failed to load books.</div>';
+            }
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const label = cat === 'all' ? 'All Books' : cat.charAt(0).toUpperCase() + cat.slice(1);
+            document.getElementById('currentCategoryTitle').textContent = label;
+
+            loadBooks();
+        }
+
+        function renderBooks(books) {
+            const grid = document.getElementById('booksGrid');
+            document.getElementById('bookCountBadge').textContent = `${books.length} books`;
+
+            if (books.length === 0) {
+                grid.innerHTML = '<div class="no-books">No books found in this category.</div>';
+                return;
+            }
+
+            grid.innerHTML = books.map(book => `
+                <div class="book-card" onclick="viewBook('${book.id}')">
+                    <img src="${book.coverImage}" alt="${book.title}" class="book-cover" onerror="this.src='https://via.placeholder.com/250x350/8B4513/FFFFFF?text=Book'">
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">by ${book.author}</p>
+                        ${book.isPremium ? '<span class="premium-tag">Premium ✨</span>' : ''}
+                        <div class="book-stats">
+                            <span>❤️ ${book.likes || 0}</span>
+                            <span>⭐ ${book.rating || 0}</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="action-btn" onclick="event.stopPropagation(); doLike('${book.id}')">Like</button>
+                            <button class="action-btn" onclick="event.stopPropagation(); doFavorite('${book.id}')">Save</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewBook(id) {
+            localStorage.setItem('selectedBookId', id);
+            window.location.href = 'book-detail.html';
+        }
+
+        async function doLike(bookId) {
+            const user = API.getCurrentUser();
+            if (!user) { alert('Please sign in to like books'); return; }
+            try {
+                await API.likeBook(bookId);
+                alert('Book liked! ❤️');
+                loadBooks();
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        async function doFavorite(bookId) {
+            const user = API.getCurrentUser();
+            if (!user) { alert('Please sign in to save favorites'); return; }
+            try {
+                await API.addFavorite(bookId);
+                alert('Added to favorites! 🔖');
+            } catch (e) {
+                alert(e.message || 'Could not add to favorites');
+            }
+        }
+
+        function doLogout() {
+            API.logout();
+            window.location.href = 'index.html';
+        }
+        
+        window.filterCategory = filterCategory;
+        window.viewBook = viewBook;
+        window.doLike = doLike;
+        window.doFavorite = doFavorite;
+        window.doLogout = doLogout;
+    </script>
+</body>
+</html>

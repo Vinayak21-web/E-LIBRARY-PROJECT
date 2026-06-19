@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library - Your Digital Reading Haven</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Privacy Notice Banner -->
+    <div id="privacy-banner" class="privacy-banner">
+        <div class="privacy-content">
+            <p>By using E-Library, you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="guidelines.html">Community Guidelines</a></p>
+            <button onclick="acceptPrivacy()" class="accept-btn">I Understand</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>E-Library</h1>
+                <span class="tagline">Where Stories Come Alive</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="authors.html">Authors</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="top-rated.html">Top Rated</a></li>
+                <li><a href="premium.html" class="premium-link">Premium ✨</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div id="userSection" class="user-section" style="display: none;">
+                    <span id="userName" class="user-name"></span>
+                    <span id="premiumBadge" class="premium-badge" style="display: none;">✓</span>
+                    <button onclick="logout()" class="btn-secondary">Logout</button>
+                </div>
+                <div id="authSection" class="auth-section">
+                    <button onclick="showLogin()" class="btn-secondary">Sign In</button>
+                    <button onclick="showSignup()" class="btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Discover Your Next Great Read</h2>
+            <p class="hero-subtitle">Access thousands of books from classic literature to modern masterpieces</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, or keyword...">
+                <select id="searchCategory" class="search-select">
+                    <option value="all">All Categories</option>
+                    <option value="fiction">Fiction</option>
+                    <option value="non-fiction">Non-Fiction</option>
+                    <option value="science">Science</option>
+                    <option value="technology">Technology</option>
+                    <option value="history">History</option>
+                    <option value="romance">Romance</option>
+                </select>
+                <button onclick="performSearch()" class="search-btn">Search</button>
+            </div>
+
+            <div class="browse-options">
+                <button onclick="browseAll()" class="browse-btn">
+                    <span>📚</span>
+                    Browse All Books
+                </button>
+                <button onclick="goToCategories()" class="browse-btn">
+                    <span>🏷️</span>
+                    Explore Categories
+                </button>
+                <button onclick="goToAuthors()" class="browse-btn">
+                    <span>✍️</span>
+                    Find Authors
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Featured Books</h2>
+            <div id="featuredBooks" class="books-grid">
+                <!-- Books will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="categories-preview">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories-grid">
+                <a href="categories.html?cat=fiction" class="category-card">
+                    <div class="category-icon">📖</div>
+                    <h3>Fiction</h3>
+                    <p>Immerse yourself in captivating stories</p>
+                </a>
+                <a href="categories.html?cat=non-fiction" class="category-card">
+                    <div class="category-icon">📰</div>
+                    <h3>Non-Fiction</h3>
+                    <p>Explore real-world insights</p>
+                </a>
+                <a href="categories.html?cat=science" class="category-card">
+                    <div class="category-icon">🔬</div>
+                    <h3>Science</h3>
+                    <p>Discover the wonders of science</p>
+                </a>
+                <a href="categories.html?cat=technology" class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>Technology</h3>
+                    <p>Stay ahead with tech knowledge</p>
+                </a>
+                <a href="categories.html?cat=history" class="category-card">
+                    <div class="category-icon">🏛️</div>
+                    <h3>History</h3>
+                    <p>Journey through time</p>
+                </a>
+                <a href="categories.html?cat=romance" class="category-card">
+                    <div class="category-icon">💝</div>
+                    <h3>Romance</h3>
+                    <p>Fall in love with great stories</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E-Library</h3>
+                    <p>Your gateway to unlimited knowledge and entertainment</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="premium.html">Premium</a></li>
+                        <li><a href="admin-dashboard.html">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="guidelines.html">Guidelines</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>support@elibrary.com</p>
+                    <p>+91 6360538691</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 E-Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-modal">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            
+            <!-- Login Options -->
+            <div id="loginOptions">
+                <h2>Welcome Back!</h2>
+                <p class="login-subtitle">Choose how you want to sign in</p>
+                
+                <div class="login-options-grid">
+                    <!-- Email/Password Option -->
+                    <div class="login-option-card" onclick="showEmailLogin()">
+                        <div class="option-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>Sign in with email & password</p>
+                    </div>
+                    
+                    <!-- Admin Option -->
+                    <div class="login-option-card" onclick="goToAdminLogin()">
+                        <div class="option-icon">🔐</div>
+                        <h3>Admin</h3>
+                        <p>Admin dashboard access</p>
+                    </div>
+                    
+                    <!-- Google Option -->
+                    <div class="login-option-card google-option" onclick="signInWithGoogle()">
+                        <div class="option-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                        </div>
+                        <h3>Google</h3>
+                        <p>Quick sign in with Google</p>
+                    </div>
+                </div>
+                
+                <p class="signup-link">Don't have an account? <a onclick="showSignup()">Sign up</a></p>
+            </div>
+            
+            <!-- Email Login Form -->
+            <div id="emailLoginForm" style="display: none;">
+                <button class="back-btn" onclick="showLoginOptions()">← Back</button>
+                <h2>Sign In</h2>
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Sign In</button>
+                    <p class="form-footer">Don't have an account? <a onclick="showSignup()">Sign up</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            
+            <!-- Signup Options -->
+            <div id="signupOptions">
+                <h2>Create Account</h2>
+                <p class="login-subtitle">Join E-Library today</p>
+                
+                <div class="signup-options-grid">
+                    <!-- Email Signup -->
+                    <div class="signup-option-card" onclick="showEmailSignup()">
+                        <div class="option-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>Create account with email</p>
+                    </div>
+                    
+                    <!-- Google Signup -->
+                    <div class="signup-option-card google-option" onclick="signInWithGoogle()">
+                        <div class="option-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                        </div>
+                        <h3>Google</h3>
+                        <p>Quick signup with Google</p>
+                    </div>
+                </div>
+                
+                <p class="login-link">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+            </div>
+            
+            <!-- Email Signup Form -->
+            <div id="emailSignupForm" style="display: none;">
+                <button class="back-btn" onclick="showSignupOptions()">← Back</button>
+                <h2>Create Account</h2>
+                <form onsubmit="signup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Create Account</button>
+                    <p class="form-footer">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

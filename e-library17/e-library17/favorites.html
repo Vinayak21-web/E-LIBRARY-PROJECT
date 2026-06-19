@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - E-Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #2C1810 0%, #8B4513 50%, #D2691E 100%);
+            padding: 5rem 2rem 3rem; text-align: center; color: #F5F0E8;
+        }
+        .page-hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 0.5rem; }
+        .page-hero p { font-size: 1.1rem; opacity: 0.85; }
+
+        .favorites-section { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #2C1810; }
+        .count-badge { background: #8B4513; color: #F5F0E8; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.85rem; }
+
+        .books-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.5rem;
+        }
+
+        .book-card {
+            background: #FFF8F0; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 2px 12px rgba(44,24,16,0.1); cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s; position: relative;
+        }
+        .book-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(44,24,16,0.2); }
+        .book-cover { width: 100%; height: 210px; object-fit: cover; }
+        .book-info { padding: 1rem; }
+        .book-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: #2C1810; margin-bottom: 0.3rem; }
+        .book-author { font-size: 0.85rem; color: #8B4513; margin-bottom: 0.5rem; }
+        .book-category { display: inline-block; background: #F0E6D3; color: #8B4513; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.78rem; margin-bottom: 0.5rem; text-transform: capitalize; }
+        .book-stats { display: flex; gap: 0.75rem; font-size: 0.8rem; color: #666; margin-bottom: 0.75rem; }
+        .premium-tag { display: inline-block; background: #FFD700; color: #2C1810; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-bottom: 0.5rem; }
+
+        .remove-btn {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(44,24,16,0.7); color: #F5F0E8; border: none;
+            border-radius: 50%; width: 30px; height: 30px; cursor: pointer;
+            font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .remove-btn:hover { background: #C0392B; }
+
+        .read-btn {
+            width: 100%; padding: 0.5rem; background: #8B4513; color: #F5F0E8;
+            border: none; border-radius: 6px; cursor: pointer; font-family: 'Crimson Text', serif;
+            font-size: 0.9rem; transition: background 0.2s;
+        }
+        .read-btn:hover { background: #6B3410; }
+
+        .empty-state {
+            text-align: center; padding: 5rem 2rem; color: #8B4513;
+        }
+        .empty-state .icon { font-size: 4rem; margin-bottom: 1rem; }
+        .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.75rem; }
+        .empty-state p { font-family: 'Crimson Text', serif; font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.8; }
+        .empty-state a { display: inline-block; padding: 0.75rem 2rem; background: #8B4513; color: #F5F0E8; border-radius: 8px; text-decoration: none; font-family: 'Crimson Text', serif; font-size: 1rem; }
+
+        .login-prompt {
+            text-align: center; padding: 5rem 2rem; color: #8B4513;
+        }
+        .login-prompt .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .login-prompt h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.75rem; }
+        .login-prompt p { font-family: 'Crimson Text', serif; font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.8; }
+        .login-prompt a { display: inline-block; padding: 0.75rem 2rem; background: #8B4513; color: #F5F0E8; border-radius: 8px; text-decoration: none; }
+
+        .loading { text-align: center; padding: 3rem; color: #8B4513; font-size: 1.1rem; }
+
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: #2C1810; color: #F5F0E8; padding: 1rem 1.5rem;
+            border-radius: 8px; font-family: 'Crimson Text', serif; font-size: 1rem;
+            opacity: 0; transition: opacity 0.3s; z-index: 9999;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><a href="index.html" style="color:inherit;text-decoration:none;">E-Library</a></h1>
+                <span class="tagline">Where Stories Come Alive</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="authors.html">Authors</a></li>
+                <li><a href="favorites.html" class="active">Favorites</a></li>
+                <li><a href="top-rated.html">Top Rated</a></li>
+                <li><a href="premium.html" class="premium-link">Premium ✨</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div id="userSection" class="user-section" style="display:none;">
+                    <span id="userName" class="user-name"></span>
+                    <span id="premiumBadge" class="premium-badge" style="display:none;">✓</span>
+                    <button onclick="doLogout()" class="btn-secondary">Logout</button>
+                </div>
+                <div id="authSection" class="auth-section">
+                    <button onclick="window.location.href='index.html'" class="btn-secondary">Sign In</button>
+                    <button onclick="window.location.href='index.html'" class="btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="page-hero">
+        <h1>🔖 My Favorites</h1>
+        <p>Your personal reading collection</p>
+    </div>
+
+    <!-- Content -->
+    <div class="favorites-section">
+        <div id="mainContent">
+            <div class="loading">Loading your favorites...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script type="module">
+        import API from './api.js';
+        window.API = API;
+        
+        let favoriteBooks = [];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await API.init();
+            const user = API.getCurrentUser();
+            checkAuthUI(user);
+
+            if (!user) {
+                showLoginPrompt();
+                return;
+            }
+
+            await loadFavorites(user);
+        });
+
+        function checkAuthUI(user) {
+            if (user) {
+                document.getElementById('userSection').style.display = 'flex';
+                document.getElementById('authSection').style.display = 'none';
+                document.getElementById('userName').textContent = user.name;
+                if (user.isPremium) document.getElementById('premiumBadge').style.display = 'inline-block';
+            }
+        }
+
+        function showLoginPrompt() {
+            document.getElementById('mainContent').innerHTML = `
+                <div class="login-prompt">
+                    <div class="icon">🔒</div>
+                    <h3>Sign In to See Your Favorites</h3>
+                    <p>You need to be logged in to access your saved books.</p>
+                    <a href="index.html">Go to Sign In</a>
+                </div>
+            `;
+        }
+
+        async function loadFavorites(user) {
+            try {
+                favoriteBooks = await API.getFavorites();
+                renderFavorites();
+            } catch (err) {
+                document.getElementById('mainContent').innerHTML = '<div class="loading">Failed to load favorites.</div>';
+            }
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('mainContent');
+
+            if (favoriteBooks.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📚</div>
+                        <h3>No Favorites Yet</h3>
+                        <p>Start exploring books and save the ones you love!</p>
+                        <a href="categories.html">Browse Books</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="section-header">
+                    <h2>Saved Books</h2>
+                    <span class="count-badge">${favoriteBooks.length} books</span>
+                </div>
+                <div class="books-grid" id="booksGrid">
+                    ${favoriteBooks.map(book => `
+                        <div class="book-card" id="card-${book.id}">
+                            <button class="remove-btn" onclick="removeFavorite('${book.id}')" title="Remove from favorites">✕</button>
+                            <img src="${book.coverImage}" alt="${book.title}" class="book-cover"
+                                 onerror="this.src='https://via.placeholder.com/250x350/8B4513/FFFFFF?text=Book'"
+                                 onclick="viewBook('${book.id}')">
+                            <div class="book-info">
+                                <h3 class="book-title">${book.title}</h3>
+                                <p class="book-author">by ${book.author}</p>
+                                <span class="book-category">${book.category}</span>
+                                ${book.isPremium ? '<br><span class="premium-tag">Premium ✨</span>' : ''}
+                                <div class="book-stats">
+                                    <span>❤️ ${book.likes || 0}</span>
+                                    <span>⭐ ${book.rating || 0}</span>
+                                    <span>💬 ${(book.comments || []).length}</span>
+                                </div>
+                                <button class="read-btn" onclick="viewBook('${book.id}')">📖 Read Now</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function viewBook(id) {
+            localStorage.setItem('selectedBookId', id);
+            window.location.href = 'book-detail.html';
+        }
+
+        async function removeFavorite(bookId) {
+            if (!confirm('Remove this book from favorites?')) return;
+            try {
+                await API.removeFavorite(bookId);
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+
+            const card = document.getElementById(`card-${bookId}`);
+            if (card) {
+                card.style.transition = 'opacity 0.3s, transform 0.3s';
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    favoriteBooks = favoriteBooks.filter(b => b.id !== bookId);
+                    renderFavorites();
+                }, 300);
+            }
+
+            showToast('Removed from favorites');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function doLogout() {
+            API.logout();
+            window.location.href = 'index.html';
+        }
+        
+        window.viewBook = viewBook;
+        window.removeFavorite = removeFavorite;
+        window.doLogout = doLogout;
+    </script>
+</body>
+</html>
